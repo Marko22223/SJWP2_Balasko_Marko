@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+.background{
+    background-color: coral;
+    width: 500px;
+    height: 600px;
+    margin-top: 10%;
+    margin-left: 35%;
+    text-align: center;
+}
+.btn{
+    width: 50px;
+    height: 50px;
+    border-radius: 30px;
+    background-color: black;
+    color: white;
+    font-size: 20px;
+    margin-top: 150px;
+
+}
+h1{
+    margin-top: 150px;
+    font-size: 100px;
+}
+</style>
+<body>
+    <div class="background">
+        <h1>0</h1>
+        <button class="btn plus">+</button>
+        <button class="btn minus">-</button>
+    </div>
+
+    <script>
+        let plus = document.querySelector(".plus");
+        let minus = document.querySelector(".minus");
+        let broj = document.querySelector("h1");
+
+        let br = 0;
+        function Plus(){
+            br++
+            broj.textContent = br;
+        }
+        function Minus(){
+            br--;
+            broj.textContent = br;
+        }
+
+        plus.addEventListener("click", Plus);
+        minus.addEventListener("click", Minus);
+    </script>
+</body>
+</html>
