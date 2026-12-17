@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kviz s vremenskim ograničenjem</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .Odgovori {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 350px;
+            margin: 15px 0;
+        }
+        .Odgovor, .NovaIgra {
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .Poruka {
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="Pitanje"></h2>
+    <p class="Vrijeme"></p>
+    <div class="Odgovori"></div>
+    <p class="Poruka"></p>
+    <p class="Rezultat"></p>
+    <button class="NovaIgra" style="display: none;">Nova igra</button>
+
+    <script>
+        let pitanja = [
+            {
+                pitanje: "Koji je glavni grad Hrvatske?",
+                odgovori: ["Split", "Zagreb", "Rijeka"],
+                tocan: 1
+            },
+            {
+                pitanje: "Koji HTML element se koristi za poveznicu?",
+                odgovori: ["<a>", "<link>", "<href>"],
+                tocan: 0
+            },
+            {
+                pitanje: "Koja ključna riječ u JavaScriptu deklarira varijablu blokovnog dosega?",
+                odgovori: ["var", "def", "let"],
+                tocan: 2
+            },
+            {
+                pitanje: "Koliko sekundi ima jedna minuta?",
+                odgovori: ["60", "100", "30"],
+                tocan: 0
+            },
+            {
+                pitanje: "Koja CSS svojstva mijenjaju boju teksta?",
+                odgovori: ["background-color", "color", "font-style"],
+                tocan: 1
+            }
+        ];
+
+        let pitanjeEl = document.querySelector(".Pitanje");
+        let vrijemeEl = document.querySelector(".Vrijeme");
+        let odgovoriEl = document.querySelector(".Odgovori");
+        let porukaEl = document.querySelector(".Poruka");
+        let rezultatEl = document.querySelector(".Rezultat");
+        let btnNovaIgra = document.querySelector(".NovaIgra");
+
+        let trenutnoPitanje = 0;
+        let tocniOdgovori = 0;
+        let preostaloVrijeme = 10;
+        let odgovoreno = false;
+        let intervalId;
+        let timeoutId;
+
+        function prikaziPitanje() {
+            clearInterval(intervalId);
+            clearTimeout(timeoutId);
+
+            if (trenutnoPitanje >= pitanja.length) {
+                zavrsiKviz();
+                return;
+            }
+
+            let trenutno = pitanja[trenutnoPitanje];
+            odgovoreno = false;
+            preostaloVrijeme = 10;
+
+            pitanjeEl.textContent = (trenutnoPitanje + 1) + ". " + trenutno.pitanje;
+            vrijemeEl.textContent = "Preostalo vrijeme: " + preostaloVrijeme + " s";
+            porukaEl.textContent = "";
+            odgovoriEl.innerHTML = "";
+
+            trenutno.odgovori.forEach(function (odgovor, indeks) {
+                let gumb = document.createElement("button");
+                gumb.className = "Odgovor";
+                gumb.textContent = odgovor;
+                gumb.addEventListener("click", function () {
+                    provjeriOdgovor(indeks, gumb);
+                });
+                odgovoriEl.appendChild(gumb);
+            });
+
+            intervalId = setInterval(function () {
+                preostaloVrijeme--;
+                vrijemeEl.textContent = "Preostalo vrijeme: " + preostaloVrijeme + " s";
+
+                if (preostaloVrijeme <= 0) {
+                    clearInterval(intervalId);
+                    odgovoreno = true;
+                    onemoguciGumbe();
+                    porukaEl.textContent = "Vrijeme je isteklo! Netočno.";
+                    timeoutId = setTimeout(sljedecePitanje, 2000);
+                }
+            }, 1000);
+        }
+
+        function onemoguciGumbe() {
+            let gumbi = document.querySelectorAll(".Odgovor");
+            let tocanIndeks = pitanja[trenutnoPitanje].tocan;
+            gumbi.forEach(function (gumb, indeks) {
+                gumb.disabled = true;
+                if (indeks === tocanIndeks) {
+                    gumb.style.backgroundColor = "lightgreen";
+                }
+            });
+        }
+
+        function provjeriOdgovor(odabraniIndeks, kliknutiGumb) {
+            if (odgovoreno) return;
+            odgovoreno = true;
+            clearInterval(intervalId);
+
+            let tocanIndeks = pitanja[trenutnoPitanje].tocan;
+            onemoguciGumbe();
+
+            if (odabraniIndeks === tocanIndeks) {
+                tocniOdgovori++;
+                porukaEl.textContent = "Točno!";
+            } else {
+                kliknutiGumb.style.backgroundColor = "lightcoral";
+                porukaEl.textContent = "Netočno!";
+            }
+
+            timeoutId = setTimeout(sljedecePitanje, 2000);
+        }
+
+        function sljedecePitanje() {
+            trenutnoPitanje++;
+            prikaziPitanje();
+        }
+
+        function zavrsiKviz() {
+            pitanjeEl.textContent = "Kviz je završen!";
+            vrijemeEl.textContent = "";
+            odgovoriEl.innerHTML = "";
+            porukaEl.textContent = "";
+            rezultatEl.textContent = "Broj točnih odgovora: " + tocniOdgovori + " / " + pitanja.length;
+            btnNovaIgra.style.display = "inline-block";
+        }
+
+        btnNovaIgra.addEventListener("click", function () {
+            clearInterval(intervalId);
+            clearTimeout(timeoutId);
+            trenutnoPitanje = 0;
+            tocniOdgovori = 0;
+            rezultatEl.textContent = "";
+            btnNovaIgra.style.display = "none";
+            prikaziPitanje();
+        });
+
+        prikaziPitanje();
+    </script>
+</body>
+</html>
