@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Promjena izgleda</h1>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum, cumque
+      repellendus aut nam ullam harum praesentium quo earum aperiam, quam
+      laudantium. Consectetur voluptas itaque laboriosam sed deleniti tenetur
+      distinctio perspiciatis?
+    </p>
+
+    <button class="crvena">Crvena</button>
+    <button class="Plava">Plava</button>
+    <button class="Zelena">Zelena</button>
+
+    <script>
+      let p = document.querySelector("p");
+      let crvena = document.querySelector(".crvena");
+      let plava = document.querySelector(".Plava");
+      let zelena = document.querySelector(".Zelena");
+
+      crvena.addEventListener("click", function () {
+        p.style.color = "red";
+      });
+
+      plava.addEventListener("click", function () {
+        p.style.color = "blue";
+      });
+
+      zelena.addEventListener("click", function () {
+        p.style.color = "green";
+      });
+    </script>
+  </body>
+</html>

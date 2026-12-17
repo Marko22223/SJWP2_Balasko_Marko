@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p class="Podaci"></p>
+    <p class="Brzina"></p>
+    <button class="prikazi">Prikaži podatke</button>
+    <button class="ubrzaj">Ubrzaj</button>
+    <button class="uspori">Uspori</button>
+    <script>
+      let brzina = document.querySelector(".Brzina");
+      let p = document.querySelector(".Podaci");
+      let ub = document.querySelector(".ubrzaj");
+      let us = document.querySelector(".uspori");
+      let prikazi = document.querySelector(".prikazi");
+
+      let objekt = {
+        marka: "Toyota",
+        model: "Corolla",
+        godina: 2020,
+        brzina: 0,
+        prikaziPodatke: function () {
+          return `Marka: ${this.marka}, Model: ${this.model}, Godina: ${this.godina}`;
+        },
+        ubrzaj: function () {
+          this.brzina += 10;
+          brzina.textContent = `Trenutna brzina: ${this.brzina} km/h`;
+        },
+        uspori: function () {
+          this.brzina -= 10;
+          if (this.brzina < 0) {
+            this.brzina = 0;
+          }
+          brzina.textContent = `Trenutna brzina: ${this.brzina} km/h`;
+        },
+      };
+
+      prikazi.addEventListener("click", function () {
+        p.textContent = objekt.prikaziPodatke();
+        brzina.textContent = `Trenutna brzina: ${objekt.brzina} km/h`;
+      });
+      ub.addEventListener("click", function () {
+        objekt.ubrzaj();
+      });
+      us.addEventListener("click", function () {
+        objekt.uspori();
+      });
+    </script>
+  </body>
+</html>

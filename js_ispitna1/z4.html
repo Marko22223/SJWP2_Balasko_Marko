@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    .Crveno {
+      width: 100px;
+      height: 100px;
+      background-color: black;
+      border-radius: 50%;
+    }
+    .Zuto {
+      width: 100px;
+      height: 100px;
+      background-color: black;
+      border-radius: 50%;
+    }
+    .Zeleno {
+      width: 100px;
+      height: 100px;
+      background-color: black;
+      border-radius: 50%;
+    }
+    button {
+      margin-top: 20px;
+      margin-left: 20px;
+    }
+  </style>
+  <body>
+    <div class="Crveno"></div>
+    <div class="Zuto"></div>
+    <div class="Zeleno"></div>
+    <button>Pokreni</button>
+    <script>
+      let crveno = document.querySelector(".Crveno");
+      let zuto = document.querySelector(".Zuto");
+      let zeleno = document.querySelector(".Zeleno");
+      let button = document.querySelector("button");
+
+      let Semafor = {
+        trenutnoSvjetlo: "crveno",
+        promijeniSvjetlo: function () {
+          if (this.trenutnoSvjetlo === "crveno") {
+            crveno.style.backgroundColor = "red";
+            zuto.style.backgroundColor = "yellow";
+            this.trenutnoSvjetlo = "zuto";
+          } else if (this.trenutnoSvjetlo === "zuto") {
+            crveno.style.backgroundColor = "black";
+            zuto.style.backgroundColor = "black";
+            zeleno.style.backgroundColor = "green";
+            this.trenutnoSvjetlo = "zeleno";
+          } else if (this.trenutnoSvjetlo === "zeleno") {
+            zeleno.style.backgroundColor = "black";
+            crveno.style.backgroundColor = "red";
+            this.trenutnoSvjetlo = "crveno";
+          }
+        },
+      };
+      let isRunning = false;
+      let timerId = null;
+      button.addEventListener("click", function () {
+        if (!isRunning) {
+          isRunning = true;
+          crveno.style.backgroundColor = "red";
+          timerId = setInterval(function () {
+            Semafor.promijeniSvjetlo();
+          }, 2000);
+          button.textContent = "Zaustavi";
+        } else {
+          isRunning = false;
+          clearInterval(timerId);
+          crveno.style.backgroundColor = "black";
+          zuto.style.backgroundColor = "black";
+          zeleno.style.backgroundColor = "black";
+          Semafor.trenutnoSvjetlo = "crveno";
+          button.textContent = "Pokreni";
+        }
+      });
+    </script>
+  </body>
+</html>

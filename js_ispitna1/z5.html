@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    .Reakcija {
+      background-color: red;
+      width: 300px;
+      height: 300px;
+    }
+    .Pokreni {
+      width: 100px;
+      height: 50px;
+      margin-left: 100px;
+    }
+  </style>
+  <body>
+    <h1>Test brzine reakcije</h1>
+    <button class="Reakcija" disabled="true"></button>
+    <p>Brzina reakcijes:</p>
+    <p class="Rezultat">0ms</p>
+    <br />
+    <br />
+    <button class="Pokreni">Pokreni</button>
+
+    <script>
+      let buttonReakcija = document.querySelector(".Reakcija");
+      let buttonPokreni = document.querySelector(".Pokreni");
+      let p = document.querySelector(".Rezultat");
+      let timerId = null;
+      let timer;
+
+      let testReakcije = {
+        vrijemePocetka: 0,
+        vrijemeReakcije: 0,
+        pokrenut: false,
+
+        pokreni: function () {
+          if (!this.pokrenut) {
+            this.pokrenut = true;
+            buttonReakcija.disabled = false;
+            buttonReakcija.textContent = "Cekaj Zelenu";
+            buttonPokreni.disabled = true;
+            timer = Math.floor(Math.random() * (5000 - 2000 + 1)) + 2000;
+            timeoutId = setTimeout(this.PrikazSignala, timer);
+          }
+        },
+
+        PrikazSignala: function () {
+          buttonReakcija.style.backgroundColor = "green";
+          buttonReakcija.textContent = "KLIKNI!";
+          this.vrijemePocetka = Date.now();
+        },
+
+        IzmjeriReakciju: function () {
+          p.textContent = "";
+          this.vrijemeReakcije = Date.now() - this.vrijemePocetka;
+          console.log(this.vrijemeReakcije);
+          p.textContent = this.vrijemeReakcije + "ms";
+        },
+      };
+
+      buttonPokreni.addEventListener("click", function () {
+        testReakcije.pokreni();
+      });
+
+      buttonReakcija.addEventListener("click", function () {
+        if (!testReakcije.pokrenut || testReakcije.vrijemePocetka === 0) {
+          buttonReakcija.textContent = "Prerano";
+          clearTimeout(timeoutId);
+          buttonPokreni.disabled = false;
+          buttonReakcija.disabled = true;
+          testReakcije.vrijemePocetka = 0;
+          testReakcije.vrijemeReakcije = 0;
+          testReakcije.pokrenut = false;
+          buttonReakcija.style.backgroundColor = "red";
+          return;
+        }
+        p.textContent = "";
+        testReakcije.vrijemeReakcije = Date.now() - testReakcije.vrijemePocetka;
+        console.log(testReakcije.vrijemeReakcije);
+        p.textContent = testReakcije.vrijemeReakcije + "ms";
+        clearTimeout(timeoutId);
+        buttonPokreni.disabled = false;
+        buttonReakcija.disabled = true;
+        testReakcije.vrijemePocetka = 0;
+        testReakcije.vrijemeReakcije = 0;
+        testReakcije.pokrenut = false;
+        buttonReakcija.style.backgroundColor = "red";
+        return;
+      });
+    </script>
+  </body>
+</html>

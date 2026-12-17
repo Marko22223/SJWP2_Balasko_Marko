@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Dobrodošli</h1>
+    <input type="text" placeholder="Ime:" />
+    <button>Prikaži poruku</button>
+    <p></p>
+    <script>
+      let input = document.querySelector("input");
+      let button = document.querySelector("button");
+      let p = document.querySelector("p");
+
+      button.addEventListener("click", function () {
+        let ime = input.value;
+        if (ime === "") {
+          p.textContent = "Molimo unesite ime.";
+        } else {
+          p.textContent = `Dobrodošli, ${ime}!`;
+        }
+      });
+    </script>
+  </body>
+</html>
