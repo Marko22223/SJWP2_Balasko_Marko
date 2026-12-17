@@ -54,6 +54,10 @@
             this.trenutnoSvjetlo = "zeleno";
           } else if (this.trenutnoSvjetlo === "zeleno") {
             zeleno.style.backgroundColor = "black";
+            zuto.style.backgroundColor = "yellow";
+            this.trenutnoSvjetlo = "zutoNazad";
+          } else if (this.trenutnoSvjetlo === "zutoNazad") {
+            zuto.style.backgroundColor = "black";
             crveno.style.backgroundColor = "red";
             this.trenutnoSvjetlo = "crveno";
           }
